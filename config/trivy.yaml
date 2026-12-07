@@ -1,0 +1,9 @@
+# Configuracion del escaneo de imagenes (practica DevSecOps opcional)
+severity:
+  - HIGH
+  - CRITICAL
+scan:
+  scanners:
+    - vuln
+# exit-code 0: reporta hallazgos pero no bloquea el pipeline
+exit-code: 0

@@ -1,0 +1,24 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Archivos estáticos de la interfaz
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Proxy hacia la api usando el nombre de servicio de Compose (no localhost).
+    # ${API_UPSTREAM} se reemplaza al iniciar el contenedor (por defecto api:5000).
+    location /api/ {
+        proxy_pass http://${API_UPSTREAM};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location = /health {
+        proxy_pass http://${API_UPSTREAM}/health;
+    }
+}

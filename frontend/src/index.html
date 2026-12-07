@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de documentos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Catálogo de documentos</h1>
+      <p id="unidad">Cargando…</p>
+    </div>
+    <div id="estado" class="estado">Estado: verificando…</div>
+  </header>
+
+  <main>
+    <section class="filtros">
+      <label for="categoria">Categoría:</label>
+      <select id="categoria"><option value="">Todas</option></select>
+      <span id="total"></span>
+    </section>
+
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Documento</th><th>Categoría</th><th>Versión</th><th>Actualizado</th><th>Responsable</th></tr>
+      </thead>
+      <tbody id="tabla"></tbody>
+    </table>
+
+    <p class="nota">Datos obtenidos desde la API (<code>/api/documentos</code>) a través de Nginx → servicio <code>api</code> en la red interna de Docker Compose.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

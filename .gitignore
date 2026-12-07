@@ -1,0 +1,19 @@
+# variables de entorno reales. Solo se versiona .env.example
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# logs y editores
+*.log
+logs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

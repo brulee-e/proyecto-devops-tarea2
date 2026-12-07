@@ -1,0 +1,62 @@
+
+name: t2-catalogo
+
+services:
+  # ********** API **********
+  api:
+    build:
+      context: ./api
+    image: t2-catalogo-api:local
+    container_name: catalogo-api
+    # variables no sensibles definidas aqui
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+      NOMBRE_UNIDAD: ${NOMBRE_UNIDAD:-Unidad Administrativa}
+    env_file:
+      - path: .env
+        required: false
+    expose:
+      - "5000"
+    volumes:
+      - logs_api:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped # se reinicia si cae, a menos que se detenga a mano
+    networks:
+      - red_catalogo
+
+  # ********** FRONTEND **********
+  frontend:
+    build:
+      context: ./frontend
+    image: t2-catalogo-frontend:local
+    container_name: catalogo-frontend
+    environment:
+      API_UPSTREAM: api:5000
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - red_catalogo
+
+#red propia tipo bridge
+networks:
+  red_catalogo:
+    driver: bridge
+
+# volumen persistente administrado por docker
+volumes:
+  logs_api:
