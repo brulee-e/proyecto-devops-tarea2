@@ -68,7 +68,7 @@ jobs:
 
       - name: Probar /health (via frontend -> api)
         run: |
-          curl -sf http://localhost:8080/health | tee health.json
+          curl -sf http://localhost:5000/health | tee health.json
           jq -e '.status == "ok"' health.json
 
       - name: Probar /api/documentos
