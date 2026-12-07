@@ -28,14 +28,13 @@ proyecto-devops-tarea2/
 ├── compose.yaml
 ├── .env.example
 ├── .gitignore
-├── evidencias/ # capturas del funcionamiento local
 └── README.md
 ```
 
 ## Instalación y configuración
 
 ```bash
-git clone https://github.com/<usuario>/proyecto-devops-tarea2.git
+git clone https://github.com/brulee-e/proyecto-devops-tarea2.git.
 cd proyecto-devops-tarea2
 
 # Crear el .env local a partir del ejemplo (y cambiar SECRET_KEY)
